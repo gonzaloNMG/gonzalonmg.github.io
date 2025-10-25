@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos Didácticos para Niños</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #FFD700);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .menu-container {
+            width: 90%;
+            max-width: 600px;
+            background: #FFFACD;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .game-container {
+            width: 90%;
+            max-width: 800px;
+            height: 80vh;
+            background: #FFFACD;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            position: relative;
+            display: none;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            color: #FF4500;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .game-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .game-btn {
+            background: #32CD32;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .game-btn:hover {
+            background: #228B22;
+            transform: scale(1.05);
+        }
+
+        .instructions {
+            font-size: 1rem;
+            color: #000080;
+            margin-top: 20px;
+            background: #E0FFFF;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Estilos para Matemáticas */
+        .math-question {
+            font-size: 1.5rem;
+            color: #228B22;
+            text-align: center;
+            margin: 20px 0;
+            background: #FFFFE0;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+        }
+
+        .math-counter {
+            font-size: 1.2rem;
+            color: #000080;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .math-items-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            height: 50%;
+            overflow-y: auto;
+        }
+
+        .math-item {
+            width: 80px;
+            height: 80px;
+            background: #FF6347;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s ease, background 0.3s ease;
+            animation: wiggle 1s infinite;
+        }
+
+        .math-item.selected {
+            background: #32CD32;
+            transform: scale(1.1);
+        }
+
+        .math-item:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes wiggle {
+            0%, 7% { transform: rotateZ(0); }
+            15% { transform: rotateZ(-15deg); }
+            20% { transform: rotateZ(10deg); }
+            25% { transform: rotateZ(-10deg); }
+            30% { transform: rotateZ(6deg); }
+            35% { transform: rotateZ(-4deg); }
+            40%, 100% { transform: rotateZ(0); }
+        }
+
+        .math-feedback {
+            font-size: 1.2rem;
+            color: #8B0000;
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .math-feedback.show {
+            opacity: 1;
+        }
+
+        .math-reward {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: #FFD700;
+            opacity: 0;
+            pointer-events: none;
+            animation: none;
+        }
+
+        .math-reward.show {
+            opacity: 1;
+            animation: celebrate 2s ease-in-out;
+        }
+
+        @keyframes celebrate {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .math-item:nth-child(odd) {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Estilos para Simón */
+        .simon-character {
+            width: 100px;
+            height: 100px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: none;
+        }
+
+        .simon-character.dance {
+            animation: dance 1s ease-in-out infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            50% { transform: rotate(-10deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .simon-instruction {
+            font-size: 1.5rem;
+            color: #228B22;
+            text-align: center;
+            margin: 20px 0;
+            background: #FFFFE0;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+            animation: none;
+        }
+
+        .simon-instruction.speak {
+            animation: speak 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes speak {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .simon-circles-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 300px;
+            height: 300px;
+        }
+
+        .simon-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: white;
+            opacity: 0.7;
+        }
+
+        .simon-circle:hover {
+            transform: scale(1.1);
+        }
+
+        .simon-circle.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .simon-circle.red { background: #FF6347; }
+        .simon-circle.blue { background: #4682B4; }
+        .simon-circle.green { background: #32CD32; }
+        .simon-circle.yellow { background: #FFD700; }
+
+        .simon-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: #FFD700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .simon-indicator.show {
+            opacity: 1;
+        }
+
+        .simon-feedback {
+            font-size: 1.2rem;
+            color: #8B0000;
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .simon-feedback.show {
+            opacity: 1;
+        }
+
+        .simon-level {
+            font-size: 1.2rem;
+            color: #000080;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        /* Estilos para Caza */
+        .hunt-instructions {
+            font-size: 1.2rem;
+            color: #228B22;
+            text-align: center;
+            margin: 10px 0;
+            background: #FFFFE0;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+        }
+
+        .hunt-timer {
+            font-size: 1.2rem;
+            color: #8B0000;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .hunt-progress-bar {
+            width: 80%;
+            height: 20px;
+            background: #E0E0E0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .hunt-progress-fill {
+            height: 100%;
+            background: #32CD32;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .hunt-scene {
+            width: 100%;
+            height: 50%;
+            background: #228B22;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hunt-object {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            animation: none;
+        }
+
+        .hunt-object:hover {
+            transform: scale(1.1);
+        }
+
+        .hunt-object.distractor {
+            animation: wiggle 2s infinite;
+        }
+
+        .hunt-stars {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #FFD700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: explode 1s ease-in-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        .hunt-result {
+            font-size: 1.5rem;
+            color: #FF4500;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .hunt-result.show {
+            opacity: 1;
+        }
+
+        .reset-btn {
+            background: #FF4500;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .reset-btn:hover {
+            background: #FF6347;
+        }
+
+        .game-instructions {
+            font-size: 1rem;
+            color: #000080;
+            text-align: center;
+            margin-top: 20px;
+            background: #E0FFFF;
+            padding: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container" id="menu">
+        <h1 class="title">Juegos Didácticos para Niños</h1>
+        <div class="game-buttons">
+            <button class="game-btn" onclick="showGame('math')">Matemáticas en Movimiento</button>
+            <button class="game-btn" onclick="showGame('simon')">Simón Digital</button>
+            <button class="game-btn" onclick="showGame('hunt')">Caza de Objetos</button>
+        </div>
+        <div class="instructions">
+            Selecciona un juego para empezar a divertirte mientras aprendes. Cada juego está diseñado para niños con TDAH, con sesiones cortas y recompensas inmediatas.
+        </div>
+    </div>
+
+    <!-- Matemáticas en Movimiento -->
+    <div class="game-container" id="math-game">
+        <h1 class="title">Matemáticas en Movimiento</h1>
+        <div class="math-question" id="math-question">¡Toca las manzanas para resolver la suma!</div>
+        <div class="math-counter">Manzanas tocadas: <span id="math-count">0</span> / <span id="math-max-count">5</span></div>
+        <div class="math-items-container" id="math-items-container"></div>
+        <div class="math-feedback" id="math-feedback">¡Correcto! Las manzanas se convierten en un pastel.</div>
+        <div class="math-reward" id="math-reward">🎉 ¡Bien hecho! 🎂</div>
+        <button class="reset-btn" id="math-reset-btn">Nuevo Juego</button>
+        <button class="reset-btn" onclick="showMenu()">Volver al Menú</button>
+        <div class="game-instructions">
+            Toca las manzanas para completar la suma. Cada nueva partida genera una suma aleatoria hasta 10. Diseñado para sesiones cortas con recompensas inmediatas para niños con TDAH.
+        </div>
+    </div>
+
+    <!-- Simón Digital -->
+    <div class="game-container" id="simon-game">
+        <h1 class="title">Simón Digital</h1>
+        <div class="simon-character" id="simon-character">😊</div>
+        <div class="simon-instruction" id="simon-instruction">¡Observa la secuencia!</div>
+        <div class="simon-level">Nivel: <span id="simon-level">1</span></div>
+        <div class="simon-circles-container">
+            <div class="simon-circle red" data-color="red">🔴</div>
+            <div class="simon-circle blue" data-color="blue">🔵</div>
+            <div class="simon-circle green" data-color="green">🟢</div>
+            <div class="simon-circle yellow" data-color="yellow">🟡</div>
+        </div>
+        <div class="simon-indicator" id="simon-indicator"></div>
+        <div class="simon-feedback" id="simon-feedback">¡Correcto! El personaje baila.</div>
+        <button class="reset-btn" id="simon-reset-btn">Reiniciar Juego</button>
+        <button class="reset-btn" onclick="showMenu()">Volver al Menú</button>
+        <div class="game-instructions">
+            Observa la secuencia de colores, espera la estrella, luego toca los círculos en el orden correcto. Diseñado para control de impulsos y atención visual en niños con TDAH.
+        </div>
+    </div>
+
+    <!-- Caza de Objetos -->
+    <div class="game-container" id="hunt-game">
+        <h1 class="title">Caza de Objetos Contrarreloj</h1>
+        <div class="hunt-instructions" id="hunt-instructions">¡Encuentra los objetos correctos antes de que se acabe el tiempo!</div>
+        <div class="hunt-timer">Tiempo restante: <span id="hunt-time">30</span>s</div>
+        <div class="hunt-progress-bar">
+            <div class="hunt-progress-fill" id="hunt-progress-fill"></div>
+        </div>
+        <div class="hunt-scene" id="hunt-scene"></div>
+        <div class="hunt-result" id="hunt-result">¡Ganaste! Todos los objetos encontrados.</div>
+        <button class="reset-btn" id="hunt-reset-btn">Jugar de Nuevo</button>
+        <button class="reset-btn" onclick="showMenu()">Volver al Menú</button>
+        <div class="game-instructions">
+            Toca los objetos correctos para ganar puntos. Los distractors se mueven. Barra de progreso y efectos visuales. Diseñado para atención selectiva y rapidez en niños con TDAH.
+        </div>
+    </div>
+
+    <script>
+        // Gestión de pantallas
+        function showMenu() {
+            document.getElementById('menu').style.display = 'block';
+            document.getElementById('math-game').style.display = 'none';
+            document.getElementById('simon-game').style.display = 'none';
+            document.getElementById('hunt-game').style.display = 'none';
+            // Detener temporizadores si existen
+            if (window.huntTimerInterval) {
+                clearInterval(window.huntTimerInterval);
+            }
+        }
+
+        function showGame(game) {
+            document.getElementById('menu').style.display = 'none';
+            document.getElementById('math-game').style.display = game === 'math' ? 'flex' : 'none';
+            document.getElementById('simon-game').style.display = game === 'simon' ? 'flex' : 'none';
+            document.getElementById('hunt-game').style.display = game === 'hunt' ? 'flex' : 'none';
+            if (game === 'math') initMathGame();
+            if (game === 'simon') initSimonGame();
+            if (game === 'hunt') initHuntGame();
+        }
+
+        // Matemáticas en Movimiento
+        function initMathGame() {
+            let count = 0;
+            let maxCount = 5;
+            const itemsContainer = document.getElementById('math-items-container');
+            const countDisplay = document.getElementById('math-count');
+            const maxCountDisplay = document.getElementById('math-max-count');
+            const questionDisplay = document.getElementById('math-question');
+            const feedback = document.getElementById('math-feedback');
+            const reward = document.getElementById('math-reward');
+            const resetBtn = document.getElementById('math-reset-btn');
+
+            function generateRandomSum() {
+                let a, b;
+                do {
+                    a = Math.floor(Math.random() * 9) + 1;
+                    b = Math.floor(Math.random() * (10 - a)) + 1;
+                } while (a + b > 10);
+                return { a, b, sum: a + b };
+            }
+
+            function initGame() {
+                const { a, b, sum } = generateRandomSum();
+                maxCount = sum;
+                count = 0;
+                countDisplay.textContent = count;
+                maxCountDisplay.textContent = maxCount;
+                questionDisplay.textContent = `¡Toca ${maxCount} manzanas para resolver ${a} + ${b}!`;
+                feedback.classList.remove('show');
+                reward.classList.remove('show');
+
+                itemsContainer.innerHTML = '';
+                const totalItems = maxCount + 2;
+                for (let i = 0; i < totalItems; i++) {
+                    const item = document.createElement('div');
+                    item.className = 'math-item';
+                    item.textContent = '🍎';
+                    if (i < maxCount) {
+                        item.addEventListener('click', handleItemClick);
+                    } else {
+                        item.style.opacity = 0.5;
+                    }
+                    itemsContainer.appendChild(item);
+                }
+            }
+
+            function handleItemClick(event) {
+                const item = event.target;
+                if (!item.classList.contains('selected') && count < maxCount) {
+                    item.classList.add('selected');
+                    count++;
+                    countDisplay.textContent = count;
+                    if (count === maxCount) {
+                        showFeedback();
+                    }
+                }
+            }
+
+            function showFeedback() {
+                feedback.classList.add('show');
+                reward.classList.add('show');
+                setTimeout(() => {
+                    reward.classList.remove('show');
+                }, 2000);
+            }
+
+            resetBtn.addEventListener('click', initGame);
+            initGame();
+        }
+
+        // Simón Digital
+        function initSimonGame() {
+            const character = document.getElementById('simon-character');
+            const instruction = document.getElementById('simon-instruction');
+            const levelDisplay = document.getElementById('simon-level');
+            const indicator = document.getElementById('simon-indicator');
+            const feedback = document.getElementById('simon-feedback');
+            const resetBtn = document.getElementById('simon-reset-btn');
+            const circles = document.querySelectorAll('.simon-circle');
+
+            let level = 1;
+            let sequence = [];
+            let playerSequence = [];
+            let isPlayerTurn = false;
+            let canClick = false;
+
+            const colors = ['red', 'blue', 'green', 'yellow'];
+            const colorNames = { red: 'rojo', blue: 'azul', green: 'verde', yellow: 'amarillo' };
+
+            function showTextInstruction(text) {
+                instruction.textContent = text;
+                instruction.classList.add('speak');
+                setTimeout(() => {
+                    instruction.classList.remove('speak');
+                }, 2000);
+            }
+
+            function showSequence() {
+                isPlayerTurn = false;
+                canClick = false;
+                playerSequence = [];
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i < sequence.length) {
+                        const color = sequence[i];
+                        const circle = document.querySelector(`.simon-circle.${color}`);
+                        circle.classList.add('active');
+                        showTextInstruction(`Toca el círculo ${colorNames[color]}`);
+                        setTimeout(() => {
+                            circle.classList.remove('active');
+                        }, 500);
+                        i++;
+                    } else {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            indicator.classList.add('show');
+                            canClick = true;
+                            isPlayerTurn = true;
+                            instruction.textContent = '¡Ahora es tu turno! Toca el círculo correcto.';
+                        }, 1000);
+                    }
+                }, 1000);
+            }
+
+            function handleCircleClick(event) {
+                if (!canClick) return;
+                const color = event.target.dataset.color;
+                playerSequence.push(color);
+                event.target.classList.add('active');
+                setTimeout(() => {
+                    event.target.classList.remove('active');
+                }, 300);
+
+                if (playerSequence[playerSequence.length - 1] !== sequence[playerSequence.length - 1]) {
+                    feedback.textContent = '¡Incorrecto! Mira la pista: ' + colorNames[sequence[playerSequence.length - 1]];
+                    feedback.classList.add('show');
+                    setTimeout(() => {
+                        resetGame();
+                    }, 3000);
+                    return;
+                }
+
+                if (playerSequence.length === sequence.length) {
+                    character.classList.add('dance');
+                    feedback.textContent = '¡Correcto! El personaje baila.';
+                    feedback.classList.add('show');
+                    setTimeout(() => {
+                        character.classList.remove('dance');
+                        feedback.classList.remove('show');
+                        nextLevel();
+                    }, 2000);
+                }
+            }
+
+            function nextLevel() {
+                level++;
+                levelDisplay.textContent = level;
+                sequence.push(colors[Math.floor(Math.random() * colors.length)]);
+                indicator.classList.remove('show');
+                instruction.textContent = '¡Observa la secuencia!';
+                setTimeout(showSequence, 1000);
+            }
+
+            function resetGame() {
+                level = 1;
+                levelDisplay.textContent = level;
+                sequence = [colors[Math.floor(Math.random() * colors.length)]];
+                playerSequence = [];
+                isPlayerTurn = false;
+                canClick = false;
+                character.classList.remove('dance');
+                feedback.classList.remove('show');
+                indicator.classList.remove('show');
+                instruction.textContent = '¡Observa la secuencia!';
+                setTimeout(showSequence, 1000);
+            }
+
+            circles.forEach(circle => circle.addEventListener('click', handleCircleClick));
+            resetBtn.addEventListener('click', resetGame);
+            resetGame();
+        }
+
+        // Caza de Objetos
+        function initHuntGame() {
+            const scene = document.getElementById('hunt-scene');
+            const instructions = document.getElementById('hunt-instructions');
+            const timeDisplay = document.getElementById('hunt-time');
+            const progressFill = document.getElementById('hunt-progress-fill');
+            const result = document.getElementById('hunt-result');
+            const resetBtn = document.getElementById('hunt-reset-btn');
+
+            let timeLeft = 30;
+            let found = 0;
+            let totalTargets = 5;
+            let timerInterval = null;
+            let currentTargets = [];
+
+            const objects = {
+                frutas: {
+                    rojo: ['🍎', '🍓', '🍅'],
+                    amarillo: ['🍌', '🍋'],
+                    verde: ['🍏', '🥝'],
+                    azul: ['🫐'],
+                    morado: ['🍇']
+                },
+                animales: {
+                    rojo: ['🐞', '🦞'],
+                    amarillo: ['🐥', '🦆', '🐤'],
+                    verde: ['🐸', '🦎'],
+                    azul: ['🐳', '🦋'],
+                    morado: ['🦑']
+                },
+                objetos: {
+                    rojo: ['🚗', '❤️'],
+                    amarillo: ['⭐', '🟡'],
+                    verde: ['🌿', '💚'],
+                    azul: ['🔵', '💙'],
+                    morado: ['💜', '🟣']
+                }
+            };
+
+            const tipos = Object.keys(objects);
+            const colores = ['rojo', 'amarillo', 'verde', 'azul', 'morado'];
+
+            function createStars(x, y) {
+                for (let i = 0; i < 10; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'hunt-stars';
+                    star.style.left = `${x + Math.random() * 40 - 20}px`;
+                    star.style.top = `${y + Math.random() * 40 - 20}px`;
+                    scene.appendChild(star);
+                    setTimeout(() => star.remove(), 1000);
+                }
+            }
+
+            function generateInstruction() {
+                const tipo = tipos[Math.floor(Math.random() * tipos.length)];
+                const color = colores[Math.floor(Math.random() * colores.length)];
+                totalTargets = Math.floor(Math.random() * 3) + 3;
+                currentTargets = objects[tipo][color] || [];
+                if (currentTargets.length < totalTargets) {
+                    totalTargets = currentTargets.length;
+                }
+                instructions.textContent = `¡Encuentra ${totalTargets} ${tipo} ${color} en la selva antes de que se acabe el tiempo!`;
+                return { tipo, color };
+            }
+
+            function startGame() {
+                found = 0;
+                timeLeft = 30;
+                timeDisplay.textContent = timeLeft;
+                progressFill.style.width = '0%';
+                result.classList.remove('show');
+                scene.innerHTML = '';
+
+                const { tipo, color } = generateInstruction();
+
+                const shuffledTargets = [...currentTargets].sort(() => Math.random() - 0.5);
+                for (let i = 0; i < totalTargets; i++) {
+                    const object = document.createElement('div');
+                    object.className = 'hunt-object';
+                    object.textContent = shuffledTargets[i];
+                    object.style.left = `${Math.random() * (scene.clientWidth - 50)}px`;
+                    object.style.top = `${Math.random() * (scene.clientHeight - 50)}px`;
+                    object.addEventListener('click', handleClick);
+                    scene.appendChild(object);
+                }
+
+                const distractors = [];
+                tipos.forEach(t => {
+                    colores.forEach(c => {
+                        if (t !== tipo || c !== color) {
+                            distractors.push(...(objects[t][c] || []));
+                        }
+                    });
+                });
+                const shuffledDistractors = distractors.sort(() => Math.random() - 0.5).slice(0, 15);
+                shuffledDistractors.forEach(obj => {
+                    const object = document.createElement('div');
+                    object.className = 'hunt-object distractor';
+                    object.textContent = obj;
+                    object.style.left = `${Math.random() * (scene.clientWidth - 50)}px`;
+                    object.style.top = `${Math.random() * (scene.clientHeight - 50)}px`;
+                    object.addEventListener('click', handleClick);
+                    scene.appendChild(object);
+                });
+
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timeDisplay.textContent = timeLeft;
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        result.textContent = `¡Tiempo agotado! Encontraste ${found}/${totalTargets}.`;
+                        result.classList.add('show');
+                    }
+                }, 1000);
+                window.huntTimerInterval = timerInterval;
+            }
+
+            function handleClick(e) {
+                const object = e.target;
+                const emoji = object.textContent;
+                if (currentTargets.includes(emoji)) {
+                    found++;
+                    progressFill.style.width = `${(found / totalTargets) * 100}%`;
+                    createStars(e.clientX - scene.offsetLeft, e.clientY - scene.offsetTop);
+                    object.remove();
+                    if (found === totalTargets) {
+                        clearInterval(timerInterval);
+                        result.textContent = '¡Ganaste! Todos los objetos encontrados.';
+                        result.classList.add('show');
+                    }
+                }
+            }
+
+            resetBtn.addEventListener('click', startGame);
+            startGame();
+        }
+
+        // Mostrar menú al cargar
+        showMenu();
+    </script>
+</body>
+</html>
